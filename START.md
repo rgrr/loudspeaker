@@ -5,7 +5,7 @@
 ```bash
 code notebooks/speaker_design.ipynb
 ```
-1. Section 1: enter the woofer's datasheet values
+1. Section 1: enter all woofer and tweeter datasheet values
 2. Section 2: choose `box_type` ("sealed" / "vented") and the net volume `Vb`
 3. *Run All*
 4. Check the fit checks, simulation summary, crossover parts list and specification sheet
@@ -35,11 +35,11 @@ These use simpler models than the notebook. `tools/housing_optimizer*.py` are le
 
 | Task | Where |
 |---|---|
-| Change driver data | Notebook section 1 |
+| Change driver data (woofer + tweeter, incl. dimensions) | Notebook section 1 |
 | Sealed ↔ vented, box volume | Notebook section 2 (`box_type`, `Vb`, `port_tune_freq`) |
 | Box shape, panel thickness | Section 3: `aspect_w/h/d` (geometry), `wall_t`, `baffle_t` (layout) |
 | Damping material | Section 4: `stuffing` |
-| Crossover frequency, baffle-step compensation, tweeter data | Section 5: `f_x`, `bsc_db`, `tw` |
+| Crossover frequency, baffle-step compensation | Section 5: `f_x`, `bsc_db` |
 | Parts list | Section 5 output |
 | Dimensions for cutting | Technical drawing + specification sheet |
 

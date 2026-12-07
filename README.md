@@ -13,7 +13,7 @@ pip install numpy scipy matplotlib jupyter
 code notebooks/speaker_design.ipynb
 ```
 
-1. Enter your woofer's Thiele/Small data in **section 1 (Driver Parameters)**
+1. Enter all woofer and tweeter data (Thiele/Small + dimensions) in **section 1 (Driver Parameters)**
 2. Choose sealed/vented and the net volume in **section 2 (Enclosure Design)**
 3. *Run All* - review plots, drawings and the specification sheet
 

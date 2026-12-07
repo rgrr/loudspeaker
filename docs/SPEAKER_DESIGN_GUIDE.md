@@ -7,7 +7,9 @@ All values are metric. Change inputs, then *Run All*.
 ## Workflow
 
 ### 1. Driver parameters
-Enter the woofer datasheet values:
+All driver data is entered here; later cells contain no driver-specific values.
+
+Woofer, Thiele/Small (scalars):
 
 | Variable | Meaning |
 |---|---|
@@ -16,6 +18,14 @@ Enter the woofer datasheet values:
 | `Re`, `Le_mH`, `Qms` | DC resistance (Ω), voice-coil inductance (mH), mechanical Q |
 | `P_max` | rated power (W) |
 | `Qes_sheet`, `Bl_sheet`, `Mms_sheet_g` | optional, only used for the consistency check |
+
+Woofer, mechanical (`woofer` dict, mm): `frame`, `cutout`, `pcd` (hole circle), `holes`, `flange_t`, `depth`,
+`magnet`, `magnet_h`, and `ac_offset` (acoustic centre behind the tweeter's, used for crossover timing).
+
+Tweeter (`tweeter` dict): `fs`, `Qms`, `Qes`, `Re`, `Le_mH`, `spl` (dB @ 2.83 V / 1 m) and the dimensions
+`cone` (dome), `frame`, `cutout`, `flange_t`, `depth`, `magnet`, `magnet_h`.
+
+The defaults are placeholders (typical 13 cm woofer / generic 25 mm dome) - replace them with your datasheets.
 
 ### 2. Enclosure design
 - `box_type = "sealed"` or `"vented"`, `Vb` = **net** volume the driver sees (L)
@@ -33,7 +43,7 @@ Vb = Vas / ((Qtc/Qts)² − 1).
 - The layout cell prints fit checks (tweeter below top panel, magnet clearance, port clearances).
 - Drawings: third-angle projection (top view above, right side view to the right of the front view) and an
   isometric view. Dashed lines are hidden edges (driver baskets, magnets, port tube behind the panels).
-- Driver frame/cut-out/depth values are typical for a 13 cm woofer / 25 mm dome - replace with datasheet values.
+- Driver dimensions (frame, cut-out, hole circle, depth, magnet) come from section 1.
 
 ### 4. Detailed simulation
 Electrical (Re, Le) → mechanical (Mms, Cms, Rms, Bl) → acoustic (box compliance and losses, port, radiation).
@@ -52,7 +62,7 @@ How to read the summary:
 ### 5. Crossover
 - Target: Linkwitz-Riley 2nd order at `f_x` (default 2.5 kHz); the optimiser chooses the tweeter polarity.
 - `bsc_db`: 0 dB for a speaker against a wall, ~3 dB on a shelf / near a wall (default), ~6 dB free-standing.
-- `tw`: tweeter model (default: generic 25 mm dome, 90 dB) - **replace with your tweeter's datasheet values**.
+- The tweeter model uses the `tweeter` data from section 1 (2nd-order high-pass at its fs, impedance with resonance).
 - Woofer branch: baffle-step compensation (Lbsc ∥ Rbsc), low-pass L1 (C1 if needed), Zobel (Rz + Cz).
   Tweeter branch: high-pass C2 + L2, L-pad R1/R2.
 - Values are optimised against the simulated woofer impedance and response (not a flat 8 Ω), then rounded to
