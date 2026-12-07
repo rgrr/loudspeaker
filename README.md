@@ -1,24 +1,23 @@
-# 🔊 Loudspeaker Acoustic Design Toolkit
+# 🔊 Loudspeaker Design Toolkit
 
-**Professional acoustic calculations with interactive visualizations for designing high-quality bookshelf speakers.**
+**Design a 2-way bookshelf speaker from driver datasheet to build drawings and crossover - in one Jupyter notebook.**
+
+All units are metric (mm, L, Hz).
 
 ---
 
-## 🚀 Quick Start (60 Seconds)
+## 🚀 Quick Start
 
 ```bash
-# 1. Open the interactive notebook
-code notebooks/speaker_design_visual.ipynb
-
-# 2. Edit cell 2 with your driver's Thiele-Small parameters
-# (Get from driver datasheet: fs, Qts, Vas, etc.)
-
-# 3. Run all cells
-# Press: Ctrl+Alt+Enter
-
-# 4. View visualizations and Summary Table
-# Done! 🎉
+pip install numpy scipy matplotlib jupyter
+code notebooks/speaker_design.ipynb
 ```
+
+1. Enter your woofer's Thiele/Small data in **section 1 (Driver Parameters)**
+2. Choose sealed/vented and the net volume in **section 2 (Enclosure Design)**
+3. *Run All* - review plots, drawings and the specification sheet
+
+Details: [docs/SPEAKER_DESIGN_GUIDE.md](docs/SPEAKER_DESIGN_GUIDE.md)
 
 ---
 
@@ -26,278 +25,63 @@ code notebooks/speaker_design_visual.ipynb
 
 ```
 loudspeaker/
-├── notebooks/              ← INTERACTIVE DESIGN TOOLS
-│   ├── speaker_design_visual.ipynb    ⭐ Main tool (with 10 plots)
-│   └── speaker_design.ipynb           (Original version)
+├── notebooks/
+│   └── speaker_design.ipynb       ⭐ Main tool: enclosure, drawings, simulation, crossover
 │
-├── docs/                   ← DOCUMENTATION
-│   ├── QUICK_GUIDE_VISUAL.md          (5-min quick start)
-│   ├── VISUALIZATION_GUIDE.md         (Complete 20-30 min reference)
-│   ├── ACOUSTIC_GUIDE.md              (Theory & formulas)
-│   └── COMPLETION_REPORT.md           (Project summary)
+├── docs/
+│   ├── SPEAKER_DESIGN_GUIDE.md    How to use the notebook and read its results
+│   └── ACOUSTIC_GUIDE.md          Theory: Thiele/Small parameters, sealed vs vented
 │
-├── tools/                  ← COMMAND-LINE TOOLS & SCRIPTS
-│   ├── acoustic_calculator.py         (Core calculation engine)
-│   ├── QUICK_START.py                 (Example code)
-│   ├── design_template.py             (Custom design template)
-│   └── REFERENCE_CARD.py              (Quick reference functions)
+├── tools/                         Command-line scripts (older, simpler models)
+│   ├── acoustic_calculator.py     Calculation classes, usable as a module
+│   ├── QUICK_START.py             Examples for acoustic_calculator
+│   ├── design_template.py         Design documentation template
+│   ├── REFERENCE_CARD.py          Quick formula reference
+│   ├── housing_optimizer.py       Legacy enclosure script (superseded by the notebook)
+│   └── housing_optimizer_advanced.py  Legacy enclosure + drawing script
 │
-├── old_docs/               ← ARCHIVED DOCUMENTATION
-│   └── [Previous versions & reference docs]
-│
-└── README.md               ← This file
+├── old_docs/                      Archived documentation of earlier notebook versions
+├── START.md                       Navigation guide
+└── README.md                      This file
 ```
 
 ---
 
-## 📖 Documentation by Use Case
+## ✨ What the Notebook Does
 
-### "I want to design a speaker right now!"
-→ Read **[docs/QUICK_GUIDE_VISUAL.md](docs/QUICK_GUIDE_VISUAL.md)** (5 min)
-→ Open **notebooks/speaker_design_visual.ipynb**
-→ Follow the 4-step setup
-
-### "I want to understand everything"
-→ Read **[docs/VISUALIZATION_GUIDE.md](docs/VISUALIZATION_GUIDE.md)** (20-30 min)
-→ Every cell explained in detail
-→ Customization examples included
-
-### "I want acoustic theory"
-→ Read **[docs/ACOUSTIC_GUIDE.md](docs/ACOUSTIC_GUIDE.md)** (30+ min reference)
-→ Thiele-Small parameters explained
-→ Design formulas and principles
-
-### "I want to code it myself"
-→ Check **tools/acoustic_calculator.py**
-→ See **tools/QUICK_START.py** for examples
-→ Use as Python module: `from acoustic_calculator import EnclosureDesigner`
+| Section | Content |
+|---|---|
+| 1. Driver parameters | Woofer T/S data (fs, Qts, Vas, Sd, Re, Le, Qms, Xmax) |
+| 2. Enclosure design | Sealed or vented alignment, Qtc / F3, response comparison of alternatives |
+| 3. Geometry & construction | Net → gross volume, internal/external dimensions, baffle layout with fit checks, third-angle technical drawing (front/top/side) and isometric view |
+| 4. Detailed simulation | Lumped-element model: SPL at 2.83 V, impedance, cone excursion vs. Xmax, max SPL, group delay, damping material, baffle step and edge diffraction of the real front panel; consistency check of the datasheet |
+| 5. Crossover | Passive 2-way network (baffle-step compensation, low-pass, Zobel, high-pass, L-pad) optimised against the simulated woofer and a tweeter model, rounded to purchasable parts, with system response and impedance |
+| 6. Specification sheet | Dimensions, performance, materials, mounting, crossover |
 
 ---
 
-## ✨ What You Get
+## 📋 Driver Data You Need
 
-### 🎯 Interactive Notebook: `speaker_design_visual.ipynb`
-- 25 cells with calculations + visualizations
-- **10 professional plots** showing acoustic design relationships
-- Color-coded optimal design ranges
-- Summary table with all recommendations
-- **Ready to use immediately**
-
-### 📊 The 10 Visualizations
-1. System Q (Qtc) vs Volume
-2. Bass Resonance Frequency vs Volume
-3-6. Frequency Response Curves (4 volumes)
-7. Port Tuning vs Design Ratio
-8. Compliance Ratio Analysis
-9. Lowpass Inductor (mH) vs Frequency
-10. Highpass Capacitor (µF) vs Frequency
-11-12. SPL Performance (linear + log scale)
-
-### 🔧 Command-Line Tools
-- `acoustic_calculator.py` - Core calculation engine
-- `QUICK_START.py` - Worked examples
-- `design_template.py` - Custom design template
-- `REFERENCE_CARD.py` - Quick function reference
-
-### 📚 Documentation
-- Quick start guide (5 min)
-- Complete reference (20-30 min)
-- Acoustic theory guide (reference)
-- Project completion report
+From the woofer datasheet: `fs`, `Qts`, `Vas`, `Sd`, `Re`, `Le`, `Qms`, `Xmax` (and optionally `Qes`, `Bl`, `Mms` for the consistency check).
+From the tweeter datasheet: `fs`, `Re`, `Qms`, `Qes`, sensitivity (the notebook ships with a generic 25 mm dome model).
 
 ---
 
-## 🎨 Visualization Guide
+## ⚠️ Limits of the Model
 
-| Plot | Shows | Use For |
-|------|-------|---------|
-| Qtc vs Volume | How box size affects bass peak | Choose enclosure size |
-| Freq vs Volume | Bass response at different sizes | Find -3dB point |
-| Frequency Curves | Full acoustic response | Verify smooth response |
-| Port Tuning | Ported design optimization | Alternative designs |
-| Compliance Ratio | Box vs driver volume | Sealed vs ported comparison |
-| Inductor Chart | Required mH values | Order components |
-| Capacitor Chart | Required µF values | Order components |
-| SPL Linear | Speaker loudness | Match to amplifier |
-| SPL Log Scale | Power relationship | Engineering view |
+- Anechoic, on-axis simulation; room gain and placement are not modelled
+- Simplified edge-diffraction model; no cone break-up or off-axis behaviour
+- Crossover values are a starting point - verify by measurement (e.g. REW + measurement microphone) before the final build
 
 ---
 
-## ⚡ 3 Usage Paths
+## ✅ Requirements
 
-### Path 1: Interactive (Easiest - 30 minutes)
-```bash
-code notebooks/speaker_design_visual.ipynb
-# Edit driver specs → Run → View plots → Done!
-```
-
-### Path 2: Command-Line (Fast - 10 minutes)
-```bash
-python tools/acoustic_calculator.py
-# Calculations without visualization
-```
-
-### Path 3: Python Module (Flexible - Custom)
-```python
-from tools.acoustic_calculator import EnclosureDesigner
-# Use in your own code
-```
-
----
-
-## 📋 Driver Specifications You Need
-
-Get these from your driver's datasheet (usually PDF):
-
-```
-✓ fs       = Resonant frequency (Hz)
-✓ Qts      = Total Q at resonance
-✓ Qms      = Mechanical Q
-✓ Qes      = Electrical Q
-✓ Vas      = Compliance volume (liters)
-✓ Xmax     = Maximum excursion (mm)
-✓ Sd       = Effective piston area (cm²)
-✓ Re       = DC resistance (ohms)
-✓ Le       = Voice coil inductance (mH)
-✓ Z_nom    = Nominal impedance (ohms)
-```
-
----
-
-## 🎯 Key Design Values
-
-| Parameter | Target | Range |
-|-----------|--------|-------|
-| **Qtc** | 0.7 | 0.6-0.8 (optimal) |
-| **Bass (-3dB)** | - | 40-80 Hz |
-| **Box Volume** | - | 15-30 L (bookshelf) |
-| **Crossover** | 2.5 kHz | 2-3.5 kHz |
-| **Inductor** | - | 0.3-1.5 mH |
-| **Capacitor** | - | 4-16 µF |
-| **Power** | - | 20-100W (bookshelf) |
-
----
-
-## 🔄 Design Workflow
-
-```
-1. Get Driver Datasheet
-        ↓
-2. Open speaker_design_visual.ipynb
-        ↓
-3. Edit Cell 2 (enter your specs)
-        ↓
-4. Run All Cells
-        ↓
-5. Review Plots (10 visualizations)
-        ↓
-6. Check Summary Table
-        ↓
-7. Order Parts
-        ↓
-8. Build Enclosure
-        ↓
-9. Enjoy! 🎉
-```
-
----
-
-## ✅ System Requirements
-
-- **Python:** 3.10+ (tested with 3.10.2)
-- **OS:** Windows, Mac, or Linux
-- **Editor:** VS Code with Python extension (recommended)
-
-### Dependencies
-```bash
-pip install numpy matplotlib jupyter
-```
-
----
-
-## 🆘 Common Questions
-
-**Q: Can't open the notebook?**
-A: Install VS Code Python extension, then: `pip install jupyter`
-
-**Q: Plots not showing?**
-A: Run cells in order, then: `pip install matplotlib`
-
-**Q: Numbers don't make sense?**
-A: Check driver specs against datasheet, read docs/ACOUSTIC_GUIDE.md
-
-**Q: Want to customize?**
-A: See docs/VISUALIZATION_GUIDE.md "Customization" section
-
----
-
-## 📚 Documentation Index
-
-| Document | Purpose | Time |
-|----------|---------|------|
-| **docs/QUICK_GUIDE_VISUAL.md** | 60-second quick start | 5 min |
-| **docs/VISUALIZATION_GUIDE.md** | Complete reference | 20-30 min |
-| **docs/ACOUSTIC_GUIDE.md** | Theory & formulas | 30+ min (ref) |
-| **docs/COMPLETION_REPORT.md** | Project summary | 10 min |
-
----
-
-## 🛠️ For Developers
-
-The `acoustic_calculator.py` module provides reusable classes:
-
-```python
-from tools.acoustic_calculator import (
-    EnclosureDesigner,
-    CrossoverDesigner,
-    SystemAnalyzer
-)
-
-# Example
-designer = EnclosureDesigner(driver_specs)
-result = designer.sealed_box(volume=20)
-```
-
-See `tools/QUICK_START.py` for complete examples.
+- Python 3.10+ with `numpy`, `scipy`, `matplotlib`, `jupyter`
+- VS Code with the Python and Jupyter extensions (recommended)
 
 ---
 
 ## 📄 License
 
-MIT License - See LICENSE file
-
----
-
-## 🎓 Learn More
-
-**Acoustic Theory:**
-- Read docs/ACOUSTIC_GUIDE.md
-- Research Thiele-Small parameters
-- Understand sealed vs ported designs
-
-**Speaker Building:**
-- Use recommended enclosure volume
-- Order components from Parts Express or similar
-- Consult speaker building forums
-- Test frequency response (optional)
-
----
-
-## 🎉 You're Ready!
-
-**Start designing now:**
-```bash
-code notebooks/speaker_design_visual.ipynb
-```
-
-Then:
-1. Edit cell 2 (your driver specs)
-2. Run all cells (Ctrl+Alt+Enter)
-3. View plots and summary table
-4. Build your speaker! 🔊
-
----
-
-**Questions?** Check the docs/ folder for detailed guides.
-
-**Happy building!** 🎶
+MIT License - see [LICENSE](LICENSE)
