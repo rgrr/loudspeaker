@@ -53,7 +53,7 @@ loudspeaker/
 |---|---|
 | 1. Driver parameters | Woofer T/S data (fs, Qts, Vas, Sd, Re, Le, Qms, Xmax) |
 | 2. Enclosure design | Sealed or vented alignment, Qtc / F3, response comparison of alternatives |
-| 3. Geometry & construction | Net → gross volume, internal/external dimensions, baffle layout with fit checks, third-angle technical drawing (front/top/side) and isometric view |
+| 3. Geometry & construction | Net → gross volume, internal/external dimensions, baffle layout and bracing with fit checks, panel resonances, third-angle technical drawing (front/top/side), construction sections A-A / B-B, isometric view, cut list |
 | 4. Detailed simulation | Lumped-element model: SPL at 2.83 V, impedance, cone excursion vs. Xmax, max SPL, group delay, damping material, baffle step and edge diffraction of the real front panel; consistency check of the datasheet |
 | 5. Crossover | Passive 2-way network (baffle-step compensation, low-pass, Zobel, high-pass, L-pad) optimised against the simulated woofer and a tweeter model, rounded to purchasable parts, with system response and impedance |
 | 6. Specification sheet | Dimensions, performance, materials, mounting, crossover |

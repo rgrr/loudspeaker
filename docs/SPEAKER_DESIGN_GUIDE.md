@@ -39,10 +39,16 @@ Vb = Vas / ((Qtc/Qts)² − 1).
 ### 3. Geometry & construction
 - `aspect_w/h/d` set the internal proportions; `displacement` (default 10 %) reserves volume for bracing and drivers,
   so the box is sized to reach the net volume.
-- `wall_t` / `baffle_t` (layout cell) set panel thickness; external dimensions follow.
+- `wall_t` / `baffle_t` (layout cell, default 19 / 25 mm) set panel thickness; external dimensions follow.
+- Bracing (layout cell): `n_braces` window braces (`brace_t`, `brace_w`), a top-to-bottom dowel behind the woofer
+  magnet (`dowel_d`, 0 = none) and a 45° chamfer on the back of the woofer cut-out (`woofer_chamfer`). Braces are placed
+  automatically as close to evenly spaced as possible without crossing a driver cut-out or the port. The cell prints
+  the bracing volume against the displacement allowance and the lowest panel resonances.
 - The layout cell prints fit checks (tweeter below top panel, magnet clearance, port clearances).
 - Drawings: third-angle projection (top view above, right side view to the right of the front view) and an
-  isometric view. Dashed lines are hidden edges (driver baskets, magnets, port tube behind the panels).
+  isometric view. Dashed lines are hidden edges (driver baskets, magnets, port tube behind the panels), brown dashed
+  lines the bracing. The construction sheet shows section A-A (horizontal, through the brace) and B-B (vertical,
+  through the driver axes) with cut parts hatched; the specification sheet ends with a cut list.
 - Driver dimensions (frame, cut-out, hole circle, depth, magnet) come from section 1.
 
 ### 4. Detailed simulation
@@ -76,7 +82,8 @@ Summary of dimensions, performance, materials, mounting and crossover.
 
 ## Build & Measurement Tips
 
-- Panels: 18-19 mm MDF; a 25 mm baffle and one cross brace raise panel resonances noticeably.
+- Panels: 19 mm MDF, 25 mm baffle; one window brace plus a dowel raises the panel resonances from ~300 Hz to
+  ~800-1000 Hz for little weight - braces are far more effective than thicker panels.
 - With a thick baffle, chamfer the back of the woofer cut-out at 45° so the cone can breathe.
 - Seal all joints; use gasket tape under the driver flanges.
 - Sealed box: fill loosely with polyester wool (increases the effective volume, see `stuffing`).

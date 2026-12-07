@@ -37,7 +37,7 @@ These use simpler models than the notebook. `tools/housing_optimizer*.py` are le
 |---|---|
 | Change driver data (woofer + tweeter, incl. dimensions) | Notebook section 1 |
 | Sealed ↔ vented, box volume | Notebook section 2 (`box_type`, `Vb`, `port_tune_freq`) |
-| Box shape, panel thickness | Section 3: `aspect_w/h/d` (geometry), `wall_t`, `baffle_t` (layout) |
+| Box shape, panel thickness, bracing | Section 3: `aspect_w/h/d` (geometry), `wall_t`, `baffle_t`, `n_braces`, `dowel_d` (layout) |
 | Damping material | Section 4: `stuffing` |
 | Crossover frequency, baffle-step compensation | Section 5: `f_x`, `bsc_db` |
 | Parts list | Section 5 output |
