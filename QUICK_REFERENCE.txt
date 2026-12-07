@@ -1,0 +1,209 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║                LOUDSPEAKER VISUALIZATION QUICK CARD              ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+📌 ONE-PAGE REFERENCE FOR QUICK ACCESS
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ FASTEST START (60 Seconds)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. code speaker_design_visual.ipynb
+2. Edit cell 2 (replace example driver specs with YOUR driver)
+3. Ctrl+Alt+Enter (run all cells)
+4. Scroll down to see plots and Summary Table
+5. Done! ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 THE 10 PLOTS AT A GLANCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+SECTION 1: Sealed Box (Cell 4)
+  Plot 1: Q (Qtc) vs Volume → Find ideal volume at Qtc=0.7
+  Plot 2: Bass Freq vs Volume → Inverse relationship
+
+SECTION 2: Frequency Response (Cell 5)
+  Plot 3-6: 4 overlayed curves (15L/20L/25L/30L) → Compare designs
+
+SECTION 3: Ported Box (Cell 7)
+  Plot 7: Port Tuning vs Ratio → Optimize ported designs
+  Plot 8: Compliance Ratio → Box vs driver volume
+
+SECTION 4: Crossover (Cell 9)
+  Plot 9: Inductor (mH) → Order value
+  Plot 10: Capacitor (µF) → Order value
+
+SECTION 5: SPL (Cell 11)
+  Plot 11: Linear scale → Easy to read
+  Plot 12: Log scale → Engineering view
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 DRIVER SPECS YOU NEED (from datasheet)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ fs       = Resonant frequency (Hz)        [30-60 typical]
+✓ Qts      = Total Q                        [0.2-0.5 typical]
+✓ Qms      = Mechanical Q                   [3-10 typical]
+✓ Qes      = Electrical Q                   [0.3-0.5 typical]
+✓ Vas      = Compliance volume (liters)     [15-50 typical]
+✓ Xmax     = Max excursion (mm)             [3-8 typical]
+✓ Sd       = Piston area (cm²)              [100-200 typical]
+✓ Re       = DC resistance (ohms)           [5-10 typical]
+✓ Le       = Voice coil inductance (mH)     [0.3-1.5 typical]
+✓ Z_nom    = Nominal impedance (ohms)       [4 or 8 typical]
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 WHAT TO LOOK FOR IN PLOTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Plot 1 (Qtc vs Volume):
+  → Look for where curve crosses green line at Qtc ≈ 0.7
+  → That's your ideal volume!
+  
+Plot 2 (Bass Freq vs Volume):
+  → Smaller = higher frequency = less bass
+  → Larger = lower frequency = more bass
+  
+Plot 3-6 (Frequency Curves):
+  → Smoother curve = better design
+  → Check -3dB point (bass extension)
+  
+Plot 9 (Inductor):
+  → Value in mH → Round to nearest standard part
+  → Example: 0.63 mH → Order 0.5 or 0.75 mH
+  
+Plot 10 (Capacitor):
+  → Value in µF → Round to nearest standard part
+  → Example: 12.7 µF → Order 10 or 15 µF
+  
+Plot 11 (SPL Linear):
+  → Shows loudness at different power levels
+  → 1W baseline → 10W is +10 dB → 100W is +20 dB
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📖 DOCUMENTATION GUIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+5 min help     → QUICK_GUIDE_VISUAL.md
+30 min help    → VISUALIZATION_GUIDE.md
+Navigation     → INDEX.md
+Acoustic theory → ACOUSTIC_GUIDE.md
+Quick start code → QUICK_START.py
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ DESIGN CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PREPARATION:
+  [ ] Get driver datasheet
+  [ ] Find all 10 Thiele-Small parameters
+  [ ] Get tweeter impedance
+
+CALCULATION:
+  [ ] Edit notebook cell 2 with your specs
+  [ ] Run all cells
+  [ ] Review all 10 plots
+  [ ] Check Summary Table
+
+DOCUMENTATION:
+  [ ] Note recommended enclosure volume
+  [ ] Note Qtc value (should be ~0.7)
+  [ ] Note bass resonance frequency (-3dB point)
+  [ ] Note crossover frequency (usually 2-3 kHz)
+  [ ] Note inductor value (mH)
+  [ ] Note capacitor value (µF)
+  [ ] Note sensitivity (dB @ 1W/1m)
+  [ ] Note max SPL at your amplifier power
+
+ORDERING:
+  [ ] Drivers (woofer + tweeter)
+  [ ] Inductor (from Part Express or similar)
+  [ ] Capacitor (audio grade, 100V+)
+  [ ] Wire (18 AWG minimum)
+  [ ] Terminals and connectors
+  [ ] Enclosure materials (MDF)
+  [ ] Wood finish (paint/veneer)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🛠️ TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Problem: Plots not showing
+  → Run cells in order
+  → Scroll down in cell output
+  → pip install matplotlib
+
+Problem: "Module not found"
+  → pip install matplotlib numpy
+
+Problem: Numbers look wrong
+  → Check driver specs (fs usually 30-60 Hz)
+  → Verify Qts (usually 0.2-0.5)
+  → Read ACOUSTIC_GUIDE.md for ranges
+
+Problem: Can't open notebook
+  → Check Python version: python --version
+  → Install VS Code Python extension
+  → pip install jupyter
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎓 UNDERSTANDING ACOUSTIC DESIGN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Qtc (System Q):
+  0.4 or less  = Overdamped (sluggish bass)
+  0.6 - 0.8    = Optimal for music (green zone on plot)
+  1.0+         = Peaky (boomy bass)
+  TARGET: 0.7
+
+fs (Resonant frequency):
+  Lower = more bass but requires bigger box
+  Higher = less bass but smaller box
+  Typical: 40-50 Hz for bookshelf woofers
+
+Sealed vs Ported:
+  Sealed:  Smaller, accurate, more damped
+  Ported:  Larger, louder, peaky response
+
+Crossover frequency:
+  Typical: 2-3 kHz for bookshelf 2-way systems
+  Higher = more midrange to woofer
+  Lower = more treble to tweeter
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📱 QUICK REFERENCE VALUES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Optimal Qtc:        0.7
+Bass frequency:     40-80 Hz (-3dB point)
+Sealed box volume:  15-30 liters (typical bookshelf)
+Crossover freq:     2.0-3.5 kHz
+Inductor range:     0.3-1.5 mH
+Capacitor range:    4-16 µF
+Power handling:     20-100W (bookshelf)
+Sensitivity:        85-90 dB @ 1W/1m
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✨ PRO TIPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Use manufacturer Thiele-Small parameters, not measured
+2. Target Qtc = 0.7 for balanced response
+3. Use quality components (audio-grade capacitors)
+4. Match woofer and tweeter impedances
+5. Order standard component values (round up/down)
+6. Use at least 18 AWG speaker wire
+7. Properly brace your enclosure to prevent resonances
+8. Test frequency response with SPL meter (optional)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎉 YOU'RE READY!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Open the notebook and start designing: 
+
+  code speaker_design_visual.ipynb
+
+Happy building! 🔊
+
+═══════════════════════════════════════════════════════════════════
