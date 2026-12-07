@@ -95,12 +95,13 @@ Update in Step 1 to match your specifications:
 ### Volume Calculation
 ```
 Vb = Vas / alpha
-where alpha = Qts² / (Qtc² - Qts²)
+where alpha = Vas/Vb = (Qtc/Qts)² - 1
 ```
 
-For your driver (Qts=0.65, Vas=33L):
-- **Ported box:** ~20L (Qtc=0.55)
-- **Sealed box:** ~45L (Qtc=1.0)
+For your driver (Qts=0.65, Vas=33L), sealed box:
+- **Qtc=1.0:** ~24L (compact, slight bass bump)
+- **Qtc=0.8:** ~64L (flatter, much larger)
+- A vented box needs ~40-50L+ with this high Qts
 
 ### Port Length Formula
 ```

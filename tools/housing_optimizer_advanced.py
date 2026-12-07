@@ -34,7 +34,7 @@ class SpeakerOptimizer:
         
     def calculate_sealed_box(self):
         """Calculate sealed box parameters"""
-        alpha = self.Qts**2 / (self.target_Qtc**2 - self.Qts**2)
+        alpha = (self.target_Qtc / self.Qts)**2 - 1  # Vas/Vb
         if alpha <= 0:
             return False
         self.box_volume = self.Vas / alpha
@@ -43,7 +43,7 @@ class SpeakerOptimizer:
     
     def calculate_ported_box(self):
         """Calculate ported box parameters"""
-        alpha = self.Qts**2 / (self.target_Qtc**2 - self.Qts**2)
+        alpha = (self.target_Qtc / self.Qts)**2 - 1  # Vas/Vb
         if alpha <= 0:
             return False
         self.box_volume = self.Vas / alpha

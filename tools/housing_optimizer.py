@@ -48,7 +48,7 @@ print()
 target_Qtc_ported = 0.55
 
 # Calculate alpha for ported box
-alpha_ported = Qts**2 / (target_Qtc_ported**2 - Qts**2)
+alpha_ported = (target_Qtc_ported / Qts)**2 - 1  # Vas/Vb
 
 # Check if calculation is valid
 if alpha_ported > 0:
@@ -162,7 +162,7 @@ print()
 # For sealed box with this driver, need to accept higher Qtc
 # Calculate what box size gives Qtc = 1.0 (Chebyshev - more peaked response)
 target_Qtc_sealed = 1.0
-alpha_sealed = Qts**2 / (target_Qtc_sealed**2 - Qts**2)
+alpha_sealed = (target_Qtc_sealed / Qts)**2 - 1  # Vas/Vb
 
 if alpha_sealed > 0:
     Vb_sealed = Vas / alpha_sealed
